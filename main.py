@@ -1,6 +1,6 @@
 import asyncio
 from aiogram import Bot, Dispatcher
-from aiogram.filters import CommandStart
+from aiogram.filters import CommandStart, Command
 from aiogram.types import Message
 
 # dotenv
@@ -15,6 +15,10 @@ dp=Dispatcher()
 @dp.message(CommandStart())
 async def hello(message: Message):
     await message.answer(f"Hello {message.from_user.first_name}!")
+
+@dp.message(Command('help'))
+async def help(message: Message):
+    await message.answer(f"qanday jardem kerek?")
 
 async def main():
     print("isledi")
