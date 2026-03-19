@@ -20,6 +20,10 @@ async def hello(message: Message):
 async def help(message: Message):
     await message.answer(f"qanday jardem kerek?")
 
+@dp.message(Command('about'))
+async def about(message: Message):
+    await message.answer(f"about me?")
+
 async def main():
     print("isledi")
     await dp.start_polling(bot)
